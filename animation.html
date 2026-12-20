@@ -1229,6 +1229,33 @@ html.is-windows:has(#cv-top-banner) { scroll-padding-top: calc(var(--portfolio-b
   html.is-windows main.animation-grid-page > #rig.video-section { grid-column: 2; }
 }
 </style>
+<style id="windows-stage-two-rows">
+html.is-windows .animation-grid-page .feature-stage { display: grid !important; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr) !important; align-items: start !important; width: 100% !important; gap: 9px !important; }
+html.is-windows .feature-stage .windows-stage-rail { display: grid; grid-column: 2; grid-row: 1; align-self: start; gap: 10px; min-width: 0; }
+html.is-windows .feature-stage .windows-stage-featured-column { display: grid; grid-column: 1; grid-row: 1; gap: 10px; min-width: 0; }
+html.is-windows .feature-stage .windows-stage-featured-slot { min-width: 0; }
+html.is-windows .feature-stage .windows-stage-featured-slot > .video-card { position: relative; width: 100%; aspect-ratio: 1.83; border-radius: 11px; overflow: hidden; }
+html.is-windows .feature-stage .windows-stage-featured-slot .video-card-player { position: absolute; inset: 0; width: 100%; height: 100%; }
+html.is-windows .feature-stage .windows-stage-featured-slot .windows-stage-caption { padding: 30px 16px 13px; font-size: 18px; }
+html.is-windows .feature-stage .windows-stage-featured-slot .windows-stage-caption small { display: block; }
+html.is-windows .feature-stage .windows-stage-row { position: relative; min-width: 0; }
+html.is-windows .feature-stage .windows-stage-row:first-child { margin-bottom: 60px; }
+html.is-windows .feature-stage .windows-stage-heading { margin: 0 0 6px; color: #C2E85B; font: 800 17px/1.2 Inter, Arial, sans-serif; }
+html.is-windows .feature-stage .windows-stage-reel { display: flex !important; position: relative; inset: auto; gap: 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity; }
+html.is-windows .feature-stage .windows-stage-reel::-webkit-scrollbar { display: none; }
+html.is-windows .feature-stage .windows-stage-reel > .video-card { flex: 0 0 calc((100% - 24px) / 4); width: auto !important; height: auto !important; aspect-ratio: 16 / 9; margin: 0 !important; overflow: hidden; translate: none !important; scroll-snap-align: start; }
+html.is-windows .feature-stage .windows-stage-reel .video-card-player { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+html.is-windows .feature-stage .windows-stage-caption { display: block; position: absolute; inset: auto 0 0; padding: 18px 10px 7px; color: #fff; background: linear-gradient(transparent, rgba(8,10,12,.88)); font: 600 13px/1.2 Inter, Arial, sans-serif; pointer-events: none; }
+html.is-windows .feature-stage .windows-stage-previous, html.is-windows .feature-stage .windows-stage-next { position: absolute; top: calc(50% + 13px); transform: translateY(-50%); z-index: 5; width: 34px; height: 34px; border: 0; border-radius: 50%; color: #fff; background: rgba(15,17,20,.88); font: 700 28px/1 Inter, Arial, sans-serif; cursor: pointer; }
+html.is-windows .feature-stage .windows-stage-previous { left: 5px; }
+html.is-windows .feature-stage .windows-stage-next { right: 5px; }
+html.is-windows .feature-stage .windows-stage-reel:has(.windows-stage-engine-logo) { padding-top: 10px; }
+html.is-windows .feature-stage .windows-stage-reel > .video-card:has(.windows-stage-engine-logo) { overflow: visible; }
+html.is-windows .feature-stage .windows-stage-engine-logo { position: absolute; top: -9px; right: 0; z-index: 3; width: 42%; height: auto; object-fit: contain; pointer-events: none; filter: drop-shadow(.25px 0 0 #fff) drop-shadow(-.25px 0 0 #fff) drop-shadow(0 .25px 0 #fff) drop-shadow(0 -.25px 0 #fff); }
+html.is-windows .feature-stage .windows-stage-engine-logo[src$="unity_logo.png"] { width: 35%; right: 3.4%; }
+html.is-windows .feature-stage .windows-stage-featured-slot .windows-stage-engine-logo { top: 10px; right: 10px; width: clamp(70px, 18%, 135px); }
+html.is-windows .feature-stage .windows-stage-row button[hidden] { display: none; }
+</style>
 <style id="assets-android-look">
 html:not(.is-android) .assets-mobile-nav,
 html.is-android #cv-top-banner,
@@ -1953,43 +1980,135 @@ html.is-android body > .dock {
       && window.matchMedia('(min-width: 1101px)').matches;
     if (document.documentElement.classList.contains('is-windows')) {
       const stage = document.querySelector('.feature-stage');
-      const reel = document.createElement('div');
-      reel.className = 'windows-stage-reel';
-      reel.tabIndex = 0;
-      reel.setAttribute('aria-label', 'Animation and Real-Time videos');
-      const groups = [...stage.querySelectorAll('.stage-col')];
+      const featured = stage.querySelector(':scope > .video-card');
+      const animationCards = [...stage.querySelectorAll('#anim-col .video-card')];
+      const gamingCards = [...stage.querySelectorAll('#unreal-col .video-card')];
+      const motionCards = animationCards.filter(card => card.querySelector('[data-stage-caption*="Motion Capture"]'));
+      const gamingPlaybackIds = [
+        'TWpiCe1oDioX8jrRhdiY3zK1xk2tjZHy8e8bxenHW02I',
+        '2tbL00LseI1gBdM1eqv1oyScZ4UvyYV5xNK1arYjSX2A',
+        'opshY4i6F9sXPEkjUeWe00OZBxDVejh019hxyfXbPmK500',
+        'RuCZCJ7Sf01rZrfS9BufwOKVkN3HdQz01kh15oIhSF9A8',
+        'X3CpNQrh7VK4Cp33ICako7dN6JBT6DdRnNsal28mlKw',
+        'yqrUVMoFDsvb4DqzxNj5r01yujbp02bH201soUDT8DguEU',
+        'F3ub2e1F6XMqKrYTJZTAGhXKHckCkRnothn91rGr002g'
+      ];
+      const createGamingCard = (playbackId, id) => {
+        const card = gamingCards[0].cloneNode(true);
+        const video = card.querySelector('video');
+        video.id = id;
+        video.poster = 'https://image.mux.com/' + playbackId + '/thumbnail.jpg?width=1920';
+        video.querySelector('source').dataset.src = 'https://stream.mux.com/' + playbackId + '.m3u8?min_resolution=360p&max_resolution=360p';
+        return card;
+      };
+      const newGamingCards = gamingPlaybackIds.map((playbackId, index) => createGamingCard(playbackId, 'gaming-video-' + (index + 1)));
+      const unrealReplacements = [
+        'V746CD02ZUc8KkfG0202cwzVCltEDgn5MEUQ7h501qRCcKI',
+        'MZbFZqYKl9jKd2uNLddH7008UxSIcJq4GJSoUvhg8HmI',
+        'e28Jbxii016d1nK00HZDghH8uULNvCvulw7h02laJ1IDvw',
+        'NXI5F7vcGyUp5ESpLPg7Z5fonbOvTigf8huwXETKJhk',
+        'VPHc6fqq5b4hFxl4pHu5sbJy01K02rD4Wi7ZQBn5DROdo'
+      ];
+      const youtubeCards = gamingCards.filter(card => card.querySelector('.yt-player'));
+      const updatedGamingCards = gamingCards.map(card => {
+        const index = youtubeCards.indexOf(card) - 1;
+        return index >= 0 && unrealReplacements[index]
+          ? createGamingCard(unrealReplacements[index], 'gaming-unreal-' + (index + 1))
+          : card;
+      });
+      const featuredPreview = featured.cloneNode(true);
+      featuredPreview.querySelector('.windows-assets-intro')?.remove();
+      featuredPreview.querySelector('video').id = 'animation-featured-preview';
+      const allGamingCards = [...newGamingCards.slice(0, 3), ...motionCards, ...updatedGamingCards, ...newGamingCards.slice(3)];
+      const unityCards = new Set(newGamingCards.slice(1));
+      allGamingCards.forEach(card => {
+        const unity = unityCards.has(card);
+        const logo = document.createElement('img');
+        logo.className = 'windows-stage-engine-logo';
+        logo.src = unity ? 'images/unity_logo.png' : 'images/ue_logo.png';
+        logo.alt = unity ? 'Unity' : 'Unreal Engine';
+        card.append(logo);
+      });
+      const gamingFeatured = newGamingCards[0].cloneNode(true);
+      gamingFeatured.querySelector('video').id = 'gaming-featured-video';
+      const gamingCaption = document.createElement('div');
+      gamingCaption.className = 'windows-stage-caption';
+      gamingCaption.textContent = 'Gaming';
+      gamingFeatured.append(gamingCaption);
+      const gamingRows = Array.from({ length: Math.ceil(allGamingCards.length / 4) }, (_, index) =>
+        allGamingCards.slice(index * 4, index * 4 + 4)
+      );
+      const featuredCaption = document.createElement('div');
+      featuredCaption.className = 'windows-stage-caption';
+      featuredCaption.textContent = 'Character Animation';
+      const category = document.createElement('small');
+      category.textContent = 'Animation / 3D';
+      featuredCaption.append(category);
+      featured.append(featuredCaption);
+      const sections = [
+        ['Animation', [...animationCards.filter(card => !motionCards.includes(card)), featuredPreview]],
+        ...gamingRows.map(cards => ['Gaming', cards])
+      ];
       const rail = document.createElement('div');
       rail.className = 'windows-stage-rail';
-      rail.append(reel);
-      stage.append(rail);
-      reel.append(...groups);
-
-      const featured = stage.querySelector(':scope > .video-card');
-      let smallIndex = 0;
-      for (const card of stage.querySelectorAll('.video-card')) {
-        const isFeatured = card === featured;
-        if (!isFeatured && smallIndex++ < 3) card.classList.add('windows-stage-wide');
-        const realtime = Boolean(card.closest('#unreal-col'));
-        const title = card.querySelector('[data-stage-caption]')?.dataset.stageCaption
-          ?? (isFeatured ? 'Character Animation' : realtime ? 'Motion Capture / Animation' : 'Animation');
-        const caption = document.createElement('div');
-        caption.className = 'windows-stage-caption';
-        caption.textContent = title;
-        if (isFeatured) {
-          const category = document.createElement('small');
-          category.textContent = 'Animation / 3D';
-          caption.append(category);
+      for (const [rowIndex, [title, cards]] of sections.entries()) {
+        const row = document.createElement('section');
+        row.className = 'windows-stage-row';
+        const heading = document.createElement('h2');
+        heading.className = 'windows-stage-heading';
+        heading.textContent = title;
+        heading.hidden = rowIndex > 1;
+        const reel = document.createElement('div');
+        reel.className = 'windows-stage-reel';
+        reel.dataset.stageCategory = title;
+        reel.tabIndex = 0;
+        reel.setAttribute('aria-label', title + (rowIndex > 1 ? ' videos, continued' : ' videos'));
+        for (const card of cards) {
+          const caption = document.createElement('div');
+          caption.className = 'windows-stage-caption';
+          caption.textContent = title;
+          card.append(caption);
+          if (card.querySelector('.yt-player')) {
+            const promote = document.createElement('button');
+            promote.className = 'windows-stage-promote';
+            promote.type = 'button';
+            promote.setAttribute('aria-label', 'Show ' + title + ' in the large player');
+            card.append(promote);
+          }
+          reel.append(card);
         }
-        card.append(caption);
-        if (card.querySelector('.yt-player')) {
-          const promote = document.createElement('button');
-          promote.className = 'windows-stage-promote';
-          promote.type = 'button';
-          promote.setAttribute('aria-label', 'Show ' + title + ' in the large player');
-          card.append(promote);
-        }
-
+        const next = document.createElement('button');
+        next.className = 'windows-stage-next';
+        next.type = 'button';
+        next.textContent = '›';
+        next.setAttribute('aria-label', 'Next ' + title + ' videos');
+        const previous = next.cloneNode(true);
+        previous.className = 'windows-stage-previous';
+        previous.textContent = '‹';
+        previous.setAttribute('aria-label', 'Previous ' + title + ' videos');
+        const step = () => reel.querySelector('.video-card').getBoundingClientRect().width + 8;
+        previous.addEventListener('click', () => reel.scrollBy({ left: -step(), behavior: 'smooth' }));
+        next.addEventListener('click', () => reel.scrollBy({ left: step(), behavior: 'smooth' }));
+        const updateArrows = () => {
+          previous.hidden = reel.scrollLeft <= 2;
+          next.hidden = reel.scrollLeft + reel.clientWidth >= reel.scrollWidth - 2;
+        };
+        reel.addEventListener('scroll', updateArrows, { passive: true });
+        new ResizeObserver(updateArrows).observe(reel);
+        row.append(heading, reel, previous, next);
+        rail.append(row);
       }
+      const featuredColumn = document.createElement('div');
+      featuredColumn.className = 'windows-stage-featured-column';
+      for (const [title, card] of [['Animation', featured], ['Gaming', gamingFeatured]]) {
+        const slot = document.createElement('section');
+        slot.className = 'windows-stage-featured-slot';
+        slot.dataset.stageCategory = title;
+        slot.setAttribute('aria-label', title + ' large player');
+        slot.append(card);
+        featuredColumn.append(slot);
+      }
+      stage.replaceChildren(featuredColumn, rail);
     }
   </script>
 
@@ -2053,7 +2172,7 @@ html.is-android body > .dock {
       document.addEventListener('visibilitychange', () => hoveredStageSound?.(stageSoundUnlocked && !document.hidden));
     }
     function isWindowsFeaturedVideo(element) {
-      return Boolean(element.closest('.feature-stage > .video-card'));
+      return Boolean(element.closest('.windows-stage-featured-slot'));
     }
 
     function setWindowsStageSource(element, state) {
@@ -2142,27 +2261,32 @@ html.is-android body > .dock {
       state.visible = true;
       if (!document.hidden && !state.pausedByUser) state.player.play().catch(() => {});
     }
+
+
     function swapWindowsStageCard(event) {
       if (!windowsSpotlight() || event.target.closest('.vjs-control-bar')) return;
       const stage = event.currentTarget;
       const selected = event.target.closest('.windows-stage-reel .video-card');
-      const featured = stage.querySelector(':scope > .video-card');
-      if (!selected || !featured) return;
+      if (!selected) return;
+      const group = selected.closest('.windows-stage-reel');
+      const slot = [...stage.querySelectorAll('.windows-stage-featured-slot')]
+        .find(candidate => candidate.dataset.stageCategory === group.dataset.stageCategory);
+      const featured = slot?.querySelector(':scope > .video-card');
+      if (!featured) return;
       event.preventDefault();
       event.stopPropagation();
 
-      const group = selected.parentElement;
       const next = selected.nextSibling;
       const wide = selected.classList.contains('windows-stage-wide');
       const intro = featured.querySelector('.windows-assets-intro');
       selected.classList.remove('windows-stage-wide');
       featured.classList.toggle('windows-stage-wide', wide);
       // moveBefore preserves the state of supported iframe and video elements.
-      if (stage.moveBefore) {
-        stage.moveBefore(selected, featured);
+      if (slot.moveBefore) {
+        slot.moveBefore(selected, featured);
         group.moveBefore(featured, next);
       } else {
-        stage.insertBefore(selected, featured);
+        slot.insertBefore(selected, featured);
         group.insertBefore(featured, next);
       }
       if (intro) selected.prepend(intro);
