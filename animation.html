@@ -2031,9 +2031,13 @@ html.is-android body > .dock {
       });
       const gamingFeatured = newGamingCards[0].cloneNode(true);
       gamingFeatured.querySelector('video').id = 'gaming-featured-video';
+      const gamingIntro = featured.querySelector('.windows-assets-intro').cloneNode(true);
+      gamingIntro.querySelector('h1').textContent = 'Game Development';
+      gamingIntro.querySelector('div').textContent = 'Real-Time / Unreal Engine / Unity';
+      gamingFeatured.prepend(gamingIntro);
       const gamingCaption = document.createElement('div');
       gamingCaption.className = 'windows-stage-caption';
-      gamingCaption.textContent = 'Gaming';
+      gamingCaption.textContent = 'Game Development';
       gamingFeatured.append(gamingCaption);
       const gamingRows = Array.from({ length: Math.ceil(allGamingCards.length / 4) }, (_, index) =>
         allGamingCards.slice(index * 4, index * 4 + 4)
@@ -2047,7 +2051,7 @@ html.is-android body > .dock {
       featured.append(featuredCaption);
       const sections = [
         ['Animation', [...animationCards.filter(card => !motionCards.includes(card)), featuredPreview]],
-        ...gamingRows.map(cards => ['Gaming', cards])
+        ...gamingRows.map(cards => ['Game Development', cards])
       ];
       const rail = document.createElement('div');
       rail.className = 'windows-stage-rail';
@@ -2100,7 +2104,7 @@ html.is-android body > .dock {
       }
       const featuredColumn = document.createElement('div');
       featuredColumn.className = 'windows-stage-featured-column';
-      for (const [title, card] of [['Animation', featured], ['Gaming', gamingFeatured]]) {
+      for (const [title, card] of [['Animation', featured], ['Game Development', gamingFeatured]]) {
         const slot = document.createElement('section');
         slot.className = 'windows-stage-featured-slot';
         slot.dataset.stageCategory = title;
